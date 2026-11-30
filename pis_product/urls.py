@@ -16,7 +16,7 @@ from pis_product.logs_view import DailyStockLogs, MonthlyStockLogs
 
 urlpatterns = [
     #re_path(r'^getfacturedate/',views.getfacturedate, name='getfacturedate'),
-    #re_path(r'^getfacturedate/',views.getfacturedate, name='getfacturedate'),
+    re_path(r'^getscannedproducts/',views.getscannedproducts, name='getscannedproducts'),
     re_path(r'^searchcomptaresult/',views.searchcomptaresult, name='searchcomptaresult'),
     re_path(r'^searchcompta/',views.searchcompta, name='searchcompta'),
     re_path(r'^listfacturesnonpaye/',views.listfacturesnonpaye, name='listfacturesnonpaye'),
