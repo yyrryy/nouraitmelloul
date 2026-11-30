@@ -2494,7 +2494,7 @@ def reglefacture(request):
     note=request.GET.get('note')
     facture=Facture.objects.get(pk=id)
     facture.note=note
-    facture.ispaid=True
+    facture.ispaid=not facture.ispaid
     facture.save()
     return JsonResponse({
         'success':True
