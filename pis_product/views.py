@@ -2845,6 +2845,14 @@ def sorticontoir(request):
         'items':PurchasedProduct.objects.filter(scanned=True, validated=False).order_by('-id')
     }
     return render(request, 'products/sorticontoir.html', ctx)
+def getscannedproducts(request):
+    items=PurchasedProduct.objects.filter(scanned=True, validated=False).order_by('-id')
+    ctx={
+        'items':items
+    }
+    return JsonResponse({
+        'trs':render(request, 'products/scanned_products.html', ctx).content.decode('utf-8')
+    })
 
 def updatestockcontoir(request):
     productid=request.GET.get('productid')
