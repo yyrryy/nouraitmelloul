@@ -247,6 +247,14 @@
     <script src="{% static 'js/jquery.invoice.js' %}"></script>
     <script type="text/javascript" src="{% static 'js/jquery.scannerdetection.js' %}"></script>
     <script>
+        function refreshproducts(){
+            $.get('/product/getscannedproducts', (data)=>{
+                $('.itemsbon').empty()
+                $('.itemsbon').html(data.trs)
+            })
+        }
+        // call refreshproducts every 10 seconds
+        setInterval(refreshproducts, 10000);
         const charToNumberMap = {
             '&': '1',
             'é': '2',
