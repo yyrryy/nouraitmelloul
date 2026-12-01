@@ -58,11 +58,12 @@
                         <tr>
                             <td><img {% if i.product.image %}src="{{ i.product.image.url }}" {% endif %}alt="{{ i.product.name }}" class="img-fluid" style="max-height: 100px;"></td>
                             <td>{{ i.product.mark.name }}</td>
-                            <td>{{ i.product.category.name }} {{ i.product.car }}</td>
+                            <td>{{ i.product.ref }} {{ i.product.category.name }} {{ i.product.car }}</td>
                             <td>{{ i.product.stock }}</td>
                             <td>1</td>
-                            <td>{{ i.product.pr_achat }}</td>
-                            <td><i class="btn btn-danger delete" title="Supprimer" productid="{{ i.product.id }}" onclick="removeline(event, '{{ i.id }}')">Retour</i></td>
+                            <td class="total">{{ i.price }}</td>
+
+                            <td><i class="btn btn-danger delete" title="Supprimer" productid="{{ i.product.id }}" onclick="removeline(event, '{{i.product.id}}', '{{ i.id }}')">Retour</i></td>
                         </tr>
                         {% endfor %}
                     </tbody>
