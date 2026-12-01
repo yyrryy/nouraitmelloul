@@ -248,6 +248,7 @@
     <script type="text/javascript" src="{% static 'js/jquery.scannerdetection.js' %}"></script>
     <script>
         function refreshproducts(){
+            console.log('Refreshing products...');
             $.get('/product/getscannedproducts', (data)=>{
                 $('.itemsbon').empty()
                 $('.itemsbon').html(data.trs)
