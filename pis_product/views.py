@@ -2689,7 +2689,7 @@ def facturedetails3(request, id):
 
 def devisedetails(request, id):
     devise=Devise.objects.get(pk=id)
-    items=Deviseitems.objects.filter(devise=devise)
+    items=Deviseitems.objects.filter(devise=devise).order_by('-id')
     ctx={
         'devise':devise,
         'items':items
