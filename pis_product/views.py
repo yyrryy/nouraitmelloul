@@ -2677,7 +2677,7 @@ def facturedetails2(request, id):
     return render(request, 'products/facturedetails.html', ctx)
 def facturedetails3(request, id):
     facture=Facture.objects.get(pk=id)
-    items=Factureitems.objects.filter(facture=facture).order_by('id')
+    items=Factureitems.objects.filter(facture=facture).order_by('-id')
     ctx={
         'facture':facture,
         'items':items,
